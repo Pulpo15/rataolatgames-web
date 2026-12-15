@@ -1,198 +1,61 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rataolat Games</title>
-<meta name="claude:search" content="Web de presentación de Rataolat Games, un estudio independiente de videojuegos de dos personas. Muestra la portada con una rata mascota, los juegos en desarrollo, quiénes son y un contacto por correo. Fondo marrón chocolate con acento rosa fresa y amarillo queso, estilo juguetón de estudio indie.">
+<meta name="claude:search" content="Placeholder page for Rataolat Games, an independent video game studio. Shows the logo with a rat running with a game controller, a Work in progress message and a contact email. Cream background with dark brown and orange, and a rat that runs across the screen.">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: cabecera fija, portada partida texto/rata, banda que se desplaza, juegos en rejilla, estudio y contacto */
-:root{--cocoa:#1b0f0a;--cocoa2:#2b1810;--milk:#f6f1ea;--berry:#ff5c8a;--cheese:#ffc94a;--muted:#c9b8ab;
---display:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;color-scheme:dark}
+/* Layout: una sola pantalla centrada con el logotipo, el mensaje y el correo; una rata cruza la parte baja */
+:root{--cream:#fdfaf1;--brown:#2b1d17;--orange:#e08a2a;--yellow:#f6bd3d;--muted:#6f5b4e;
+--display:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cocoa);color:var(--milk);font:400 1.0625rem/1.6 var(--body)}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:var(--cream);color:var(--brown);font:400 1.0625rem/1.6 var(--body);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--cheese);outline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:rgba(27,15,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid #3a241a}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
-.logo{font-family:var(--display);font-size:1.4rem;text-decoration:none;color:var(--milk)}
-.logo span{color:var(--berry)}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav a{text-decoration:none;padding:8px 12px;border-radius:99px;font-weight:500;font-size:.95rem}
-nav a:hover{background:var(--cocoa2)}
-nav a.cta{background:var(--berry);color:var(--cocoa);font-weight:700}
-@media (max-width:520px){nav a:not(.cta){display:none}}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px 8px;gap:18px}
+.logo{width:min(620px,92vw);height:auto;display:block}
+.status{display:inline-block;background:var(--yellow);color:var(--brown);font-family:var(--display);font-size:clamp(1.2rem,4vw,1.7rem);padding:10px 24px;border-radius:99px;border:3px solid var(--brown);box-shadow:4px 4px 0 var(--brown);transform:rotate(-2deg)}
+.sub{color:var(--muted);margin:0;max-width:40ch}
+.contact{display:flex;flex-direction:column;gap:4px;align-items:center;margin-top:6px}
+.contact small{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:.78rem}
+.mail{font-family:var(--display);font-size:clamp(1.2rem,4.5vw,1.8rem);text-decoration:none;color:var(--brown);border-bottom:4px solid var(--orange);padding-bottom:2px;word-break:break-all}
+.mail:hover{color:var(--orange)}
 </style>
-<header>
-  <div class="wrap">
-    <a class="logo" href="#inicio">Rata<span>olat</span> Games</a>
-    <nav aria-label="Principal">
-      <a href="#juegos">Juegos</a>
-      <a href="#estudio">Estudio</a>
-      <a class="cta" href="#contacto">Contacto</a>
-    </nav>
-  </div>
-</header>
-
-<style>
-.hero{padding:56px 0 48px}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
-.hero h1{font-size:clamp(2.6rem,8vw,5.4rem)}
-.hero h1 em{font-style:normal;color:var(--berry)}
-.hero p{max-width:46ch;color:var(--muted);font-size:1.15rem;margin:20px 0 28px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 22px;border-radius:99px;text-decoration:none;font-weight:700;border:2px solid var(--milk)}
-.btn.main{background:var(--cheese);border-color:var(--cheese);color:var(--cocoa)}
-.btn:hover{transform:translateY(-2px)}
-.btn{transition:transform .15s}
-.rat{width:100%;max-width:340px;justify-self:center;animation:bob 3.2s ease-in-out infinite}
-.whisk{transform-origin:100px 140px;animation:wig 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
-@keyframes wig{50%{transform:rotate(4deg)}}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.rat{max-width:240px;order:-1}}
-</style>
-<section class="hero" id="inicio">
-  <div class="wrap">
-    <div>
-      <h1>Videojuegos con <em>dientes</em>.</h1>
-      <p>Somos un estudio independiente de dos personas. Roemos cada idea hasta que se convierte en un juego que da gusto jugar.</p>
-      <div class="btns">
-        <a class="btn main" href="#juegos">Ver los juegos</a>
-        <a class="btn" href="#contacto">Escríbenos</a>
-      </div>
-    </div>
-    <svg class="rat" viewBox="0 0 200 200" role="img" aria-label="Rata mascota de Rataolat Games con una taza de cacao">
-      <circle cx="52" cy="58" r="32" fill="#9a8577"/><circle cx="52" cy="58" r="20" fill="#ff5c8a"/>
-      <circle cx="148" cy="58" r="32" fill="#9a8577"/><circle cx="148" cy="58" r="20" fill="#ff5c8a"/>
-      <ellipse cx="100" cy="115" rx="70" ry="62" fill="#c9bcb0"/>
-      <circle cx="74" cy="104" r="8" fill="#1b0f0a"/><circle cx="126" cy="104" r="8" fill="#1b0f0a"/>
-      <circle cx="77" cy="101" r="2.5" fill="#fff"/><circle cx="129" cy="101" r="2.5" fill="#fff"/>
-      <path d="M88 138 Q100 128 112 138 Q100 150 88 138Z" fill="#ff5c8a"/>
-      <rect x="90" y="146" width="9" height="16" rx="2" fill="#fff" stroke="#1b0f0a" stroke-width="2"/>
-      <rect x="101" y="146" width="9" height="16" rx="2" fill="#fff" stroke="#1b0f0a" stroke-width="2"/>
-      <g class="whisk" stroke="#f6f1ea" stroke-width="2.5" stroke-linecap="round">
-        <path d="M60 140 L16 128M60 148 L12 150M62 156 L20 172"/>
-        <path d="M140 140 L184 128M140 148 L188 150M138 156 L180 172"/>
-      </g>
-      <path d="M72 82 Q74 74 86 76M128 82 Q126 74 114 76" stroke="#1b0f0a" stroke-width="3" fill="none" stroke-linecap="round"/>
-    </svg>
-  </div>
-</section>
-
-<style>
-.band{background:var(--berry);color:var(--cocoa);overflow:hidden;white-space:nowrap;border-block:3px solid var(--cocoa2)}
-.band div{display:inline-block;padding:10px 0;font-family:var(--display);font-size:1.3rem;animation:slide 24s linear infinite}
-@keyframes slide{to{transform:translateX(-50%)}}
-</style>
-<div class="band" aria-hidden="true">
-  <div>ROE · CREA · JUEGA · REPITE · ROE · CREA · JUEGA · REPITE · ROE · CREA · JUEGA · REPITE · ROE · CREA · JUEGA · REPITE · </div><div>ROE · CREA · JUEGA · REPITE · ROE · CREA · JUEGA · REPITE · ROE · CREA · JUEGA · REPITE · ROE · CREA · JUEGA · REPITE · </div>
-</div>
-
-<style>
-.sec{padding:72px 0}
-.sec h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:12px}
-.lead{color:var(--muted);max-width:56ch;margin:0 0 36px}
-.sample{display:inline-block;background:var(--cocoa2);color:var(--cheese);border:1px dashed var(--cheese);border-radius:8px;padding:4px 10px;font-size:.85rem;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:var(--cocoa2);border-radius:20px;padding:22px;border:2px solid #3a241a;display:flex;flex-direction:column;gap:12px;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-4px);border-color:var(--berry)}
-.shot{aspect-ratio:16/10;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;color:var(--cocoa);text-align:center;padding:12px}
-.s1{background:var(--cheese)}.s2{background:var(--berry)}.s3{background:#3a241a;color:var(--muted);border:2px dashed #6a4a3a}
-.card h3{font-size:1.5rem}
-.card p{margin:0;color:var(--muted)}
-.tag{align-self:flex-start;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:99px;background:var(--cocoa);color:var(--cheese)}
-</style>
-<section class="sec" id="juegos">
-  <div class="wrap">
-    <h2>Nuestros juegos</h2>
-    <p class="lead">Cada proyecto empieza como un garabato y acaba en tu pantalla. Estos son los que tenemos entre manos.</p>
-    <span class="sample">Texto de ejemplo: sustituye títulos y descripciones por los reales</span>
-    <div class="grid">
-      <article class="card">
-        <div class="shot s1">Slot Kingdom</div>
-        <span class="tag">En desarrollo</span>
-        <h3>Slot Kingdom</h3>
-        <p>Nuestro primer proyecto. Aquí irá la frase que explique el juego en una línea.</p>
-      </article>
-      <article class="card">
-        <div class="shot s2">Varitas</div>
-        <span class="tag">En desarrollo</span>
-        <h3>Varitas</h3>
-        <p>Hecho con Unity. Aquí irá la frase que explique el juego en una línea.</p>
-      </article>
-      <article class="card">
-        <div class="shot s3">¿El siguiente?</div>
-        <span class="tag">Royendo ideas</span>
-        <h3>Próximamente</h3>
-        <p>Tenemos más ideas en la despensa. Síguenos para enterarte cuando salga alguna.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<style>
-.about{background:var(--cocoa2)}
-.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.about p{color:var(--muted);margin:0 0 16px}
-.facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.facts li{background:var(--cocoa);border-radius:16px;padding:16px 18px;border-left:6px solid var(--cheese)}
-.facts li:nth-child(2){border-color:var(--berry)}
-.facts b{display:block;font-family:var(--display);font-weight:400;font-size:1.25rem}
-@media (max-width:760px){.about .wrap{grid-template-columns:1fr}}
-</style>
-<section class="sec about" id="estudio">
-  <div class="wrap">
-    <div>
-      <h2>El estudio</h2>
-      <p>Rataolat Games nace de dos amigos y una idea sencilla: hacer varios juegos pequeños y cuidados, uno detrás de otro, sin esperar a ser un estudio enorme.</p>
-      <p>El nombre mezcla rata y cacao porque nos gusta lo que roe sin parar y lo que sabe a casa. Desarrollamos con Unity.</p>
-    </div>
-    <ul class="facts">
-      <li><b>Dos personas</b>Diseño, código y tareas repartidas entre dos amigos.</li>
-      <li><b>Varios proyectos</b>Un juego en marcha y más ideas esperando turno.</li>
-      <li><b>Hecho con Unity</b>Un motor, muchas ganas y mucho café con cacao.</li>
-    </ul>
-  </div>
-</section>
-
-<style>
-.contact{text-align:center}
-.mail{display:inline-block;font-family:var(--display);font-size:clamp(1.4rem,5vw,2.6rem);color:var(--cheese);text-decoration:none;border-bottom:4px solid var(--berry);padding-bottom:4px;word-break:break-all}
-.mail:hover{color:var(--berry)}
-.contact p{color:var(--muted);margin:20px auto 0;max-width:46ch}
-.contact .lead{margin-inline:auto}
-</style>
-<section class="sec contact" id="contacto">
-  <div class="wrap">
-    <h2>Hablemos</h2>
-    <p class="lead">Si quieres colaborar, probar un juego o solo saludar, escríbenos.</p>
+<main>
+  <img class="logo" src="logo.png" alt="Rataolat Games" width="1200" height="600">
+  <div class="status">Work in progress</div>
+  <p class="sub">We're gnawing on the website. More coming soon.</p>
+  <div class="contact">
+    <small>Contact</small>
     <a class="mail" href="mailto:info@rataolatgames.com">info@rataolatgames.com</a>
-    <p>También estamos en Instagram como Rataolat Games.</p>
   </div>
-</section>
+</main>
 
 <style>
-footer{border-top:1px solid #3a241a;padding:28px 0;color:var(--muted);font-size:.95rem}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.track{position:relative;height:150px;overflow:hidden}
+.runner{position:absolute;bottom:12px;left:0;width:220px;height:126px;animation:run 12s linear infinite}
+.rat{width:100%;height:100%;background:url("rata_run.png") 0 0/1760px 126px no-repeat;animation:legs .64s steps(8) infinite,hop .32s ease-in-out infinite}
+@keyframes run{from{transform:translateX(-240px)}to{transform:translateX(calc(100vw + 20px))}}
+@keyframes legs{to{background-position:-1760px 0}}
+@keyframes hop{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.runner{left:calc(50% - 110px)}}
+footer{padding:14px 20px 22px;text-align:center;color:var(--muted);font-size:.9rem;border-top:2px dashed #e6d7b4}
 </style>
-<footer>
-  <div class="wrap">
-    <span>© 2026 Rataolat Games</span>
-    <span>rataolatgames.com</span>
-  </div>
-</footer>
+<div class="track" aria-hidden="true">
+  <div class="runner"><div class="rat"></div></div>
+</div>
+<footer>© 2026 Rataolat Games</footer>
 
 </body>
 </html>
